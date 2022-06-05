@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -25,12 +26,13 @@ SECRET_KEY = 'django-insecure-9-#rh24_p)%#y(o*+6fdhj9l7j53ai!eb^+f%3^ucl!5&zax^%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost", "172.23.100.237"]
+ALLOWED_HOSTS = ["localhost", "172.23.100.237", "192.168.1.124"]
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'accounts.apps.AccountsConfig',
     'store.apps.StoreConfig',
     'django.contrib.admin',
     'django.contrib.auth',
@@ -55,9 +57,12 @@ ROOT_URLCONF = 'sbucks.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, 'sbucks/templates')],
         'APP_DIRS': True,
         'OPTIONS': {
+            "string_if_invalid": (
+                "MISSING VARIABLE %s" if DEBUG else ""
+            ),
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
@@ -126,3 +131,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Redirect to store URL after login (Default redirects to /accounts/profile/)
+LOGIN_REDIRECT_URL = '/store'
+
+LOGIN_URL = '/accounts/login'
