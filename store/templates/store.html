@@ -3,11 +3,19 @@
 {% block content %}
 
 {% if product_list %}
-<div class="d-flex align-items-center justify-content-center" style="height:100px">
+<div class="d-flex align-items-center justify-content-center">
     <div class="d-grid gap-2 col-6 mx-auto">
     {% comment %} <div class="d-flex align-items-center justify-content-center"> {% endcomment %}
         {% for product in product_list %}
-        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#purchaseModal{{product.id}}">{{ product.name }}</button>
+        <button type="button" class="btn btn-dark"
+            {% if user.profile.sbucks >= product.current_price %}
+            data-bs-toggle="modal" data-bs-target="#purchaseModal{{product.id}}"
+            {% else %}
+            disabled
+            {% endif %}>
+            {{ product.name }}
+        </button>
+
         <div class="modal fade" id="purchaseModal{{product.id}}" tabindex="-1" aria-labelledby="purchaseModalLabel{{product.id}}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
@@ -20,7 +28,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <form action="{% url 'purchase' product_id=product.id %}" method="post">
+                        <form action="{% url 'do_purchase' product_id=product.id %}" method="post">
                             {% csrf_token %}
                             <button type="submit button" class="btn btn-dark">Purchase</button>
                         </form>

@@ -14,25 +14,25 @@
     <p>Please login to see this page.</p>
     {% endif %}
 {% endif %}
-
+<div class="my-2">
 <form method="post" action="{% url 'login' %}">
 {% csrf_token %}
-<table>
+<table class="table">
 <tr>
-    <td>{{ form.username.label_tag }}</td>
+    <td><strong>{{ form.username.label_tag }}</strong></td>
     <td>{{ form.username }}</td>
 </tr>
 <tr>
-    <td>{{ form.password.label_tag }}</td>
+    <td><strong>{{ form.password.label_tag }}</strong></td>
     <td>{{ form.password }}</td>
 </tr>
 </table>
 
-<input type="submit" value="login">
+<input class="btn btn-dark" type="submit" value="Login">
 <input type="hidden" name="next" value="{{ next }}">
+<a class="btn btn-secondary" href="{% url 'register' %}">Need an account?</a>
 </form>
+</div>
 
-{# Assumes you set up the password_reset view in your URLconf #}
-<p><a href="{% url 'password_reset' %}">Lost password?</a></p>
 
 {% endblock %}

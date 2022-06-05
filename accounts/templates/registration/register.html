@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="post" >  
+    {% csrf_token %}  
+    <table class="table">  
+        {{ form.as_table }}
+    </table>
+    
+    <!--table class="table">
+    <tr>
+        <td>{{ form.username.label_tag }}</td>
+        <td>{{ form.username }}</td>
+    </tr>
+    <tr>
+        <td>{{ form.password1.label_tag }}</td>
+        <td>{{ form.password1 }}</td>
+    </tr>
+    <tr>
+        <td>{{ form.password2.label_tag }}</td>
+        <td>{{ form.password2 }}</td>
+    </tr>
+    </table-->
+    <input class="btn btn-dark" type="submit" value="Register">
+    <a class="btn btn-secondary" href="{% url 'login' %}">Login instead</a>
+</form>
+
+{% endblock %}

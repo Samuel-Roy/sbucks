@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if purchase_list %}
+<table class="table">
+    <tr>
+        <th>Time</th>
+        <th>Product</th>
+        <th>Price</th>
+    </tr>
+{% for purchase in purchase_list%}
+    <tr>
+        <td>{{purchase.time}}</td>
+        <td>{{purchase.product.name}}</td>
+        <td>{{purchase.price}}</td>
+    </tr>
+{% endfor %}
+</table>
+
+{% else %}
+<h5>No Purchases yet!</h5>
+{% endif %}
+{% endblock %}
