@@ -31,7 +31,7 @@ SECRET_KEY = os.environ['secret_key']
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost", "172.23.100.237", "192.168.1.124", "193.116.93.35"]
+ALLOWED_HOSTS = ["localhost", "192.168.1.124", "193.116.93.35", "sbucks-cash.herokuapp.com", "sbucks.cash"]
 
 
 # Application definition
