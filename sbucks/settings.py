@@ -34,9 +34,9 @@ DEBUG = False
 ALLOWED_HOSTS = ["localhost", "192.168.1.124", "193.116.93.35", "sbucks-cash.herokuapp.com", "sbucks.cash"]
 
 # SSL
-SECURE_SSL_REDIRECT = True
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SECURE = True
+# CSRF_COOKIE_SECURE = True
 
 # Application definition
 
