@@ -38,6 +38,9 @@ ALLOWED_HOSTS = ["localhost", "192.168.1.124", "193.116.93.35", "sbucks-cash.her
 # SECURE_SSL_REDIRECT = True
 # SESSION_COOKIE_SECURE = True
 # CSRF_COOKIE_SECURE = True
+CSRF_TRUSTED_ORIGINS = [
+    'https://sbucks.cash'
+]
 
 # Application definition
 
