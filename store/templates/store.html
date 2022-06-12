@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 
 {% if product_list %}
-<div class="d-flex flex-wrap">
+<div class="row justify-content-start">
     {% for product in product_list %}
-    <div class="p-3 flex-fill">
+    <div class="col-lg-4 p-3">
         <div class="card">
             <div class="card-body">
                 <h5 class="card-title">{{ product.name }}</h5>
@@ -23,8 +24,11 @@
                                 Purchase
                             </button>
                         </div>
-                        <div class="col text-start">
+                        <div class="col col-auto px-1 text-start align-items-center">
                             <h5>{{product.current_price}}</h5>
+                        </div>
+                        <div class="col col-auto px-1">
+                          <img src="{% static 'logo.png' %}" height=30 width=auto alt="sbucks">
                         </div>
                     </div>
                 </div>
@@ -39,7 +43,10 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        This will deduct your account {{product.current_price}} SBUCKS.
+                        <p>
+                            This will deduct your account {{product.current_price}}
+                            <img src="{% static 'logo.png' %}" height=22 width=auto alt="sbucks">.
+                        </p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
