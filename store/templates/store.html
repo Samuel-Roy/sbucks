@@ -3,18 +3,33 @@
 {% block content %}
 
 {% if product_list %}
-<div class="d-flex align-items-center justify-content-center">
-    <div class="d-grid gap-2 col-6 mx-auto">
-    {% comment %} <div class="d-flex align-items-center justify-content-center"> {% endcomment %}
-        {% for product in product_list %}
-        <button type="button" class="btn btn-dark"
-            {% if user.profile.sbucks >= product.current_price %}
-            data-bs-toggle="modal" data-bs-target="#purchaseModal{{product.id}}"
-            {% else %}
-            disabled
-            {% endif %}>
-            {{ product.name }}
-        </button>
+<div class="d-flex flex-wrap">
+    {% for product in product_list %}
+    <div class="p-3 flex-fill">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ product.sub_heading}}</h6>
+                <p class="card-text">Pickup from: {{ product.location.description }}</p>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col">
+                            <button type="button" class="btn btn-dark"
+                                {% if user.profile.sbucks >= product.current_price %}
+                                data-bs-toggle="modal" data-bs-target="#purchaseModal{{product.id}}"
+                                {% else %}
+                                disabled
+                                {% endif %}>
+                                Purchase
+                            </button>
+                        </div>
+                        <div class="col text-start">
+                            <h5>{{product.current_price}}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="modal fade" id="purchaseModal{{product.id}}" tabindex="-1" aria-labelledby="purchaseModalLabel{{product.id}}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -36,8 +51,8 @@
                 </div>
             </div>
         </div>
-        {% endfor %}
     </div>
+    {% endfor %}
 </div>
 {% else %}
 No Products!

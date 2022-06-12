@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if deposit_list %}
+<table class="table">
+    <tr>
+        <th>Time</th>
+        <th>Name</th>
+        <th>Amount</th>
+        <th>Approve / Deny</th>
+    </tr>
+{% for deposit in deposit_list%}
+    <tr>
+        <td>{{deposit.time}}</td>
+        <td>{{deposit.user.first_name}}, {{deposit.user.last_name}}</td>
+        <td>${{deposit.deposit_amount_aud}}</td>
+        <td>
+            <form action="{% url 'approve_deposit' deposit_id=deposit.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Approve</button>
+            </form>
+            <form action="{% url 'reject_deposit' deposit_id=deposit.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Deny</button>
+            </form>
+        </td>
+    </tr>
+{% endfor %}
+</table>
+
+{% else %} 
+<h5>No Pending Deposits!</h5>
+{% endif %}
+{% endblock %}

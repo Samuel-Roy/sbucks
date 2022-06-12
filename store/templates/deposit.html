@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1>Deposit</h1>
+<p>
+    Deposits are accepted either by bank transfer or cash 
+    handed to one of trustworthy staff members.
+</p>
+<h3>Bank Transfer Options:</h3>
+<hr/>
+<h5>PayID</h5>
+<p>
+    PayID: <strong>0448 321 709</strong><br>
+</p>
+<hr/>
+<h5>Direct Transfer</h5>
+<p>
+    Account Name: <strong>Samuel Roy</strong><br>
+    BSB: <strong>064 178</strong><br>
+    Account Number: <strong>1012 1094</strong>
+</p>
+<hr/>
+
+<form method="post" action="{% url 'do_deposit' %}">
+    {% csrf_token %}
+    <div class="container">
+        <div class="row justify-content-md-center align-items-center">
+            <div class="col col-lg-auto">
+                <div class="input-group">
+                    <span class="input-group-text">$</span>
+                    {{ deposit_form.deposit_amount_aud }}
+                    <span class="input-group-text">.00</span>
+                </div>
+            </div>
+        </div>
+        <div class="row py-3 justify-content-md-center align-items-center">
+            <div class="col col-md-2 d-flex justify-content-center">
+                <!--h5 class="text-center" style="font-size:30px">&#129147;</h5-->
+                <div class="arrow down"></div>
+            </div>
+        </div>
+        <div class="row justify-content-md-center align-items-center">
+            <div class="col px-1">
+                <h5 class="mb-1 text-end" id="sbucks_conversion">0</h5>
+            </div>
+            <div class="col px-1">
+                <img src="{% static 'logo.png' %}" height=30 width=auto alt="sbucks">
+            </div>
+        </div>
+        <div class="row py-3 justify-content-md-center align-items-center">
+            <input id="depositModalBtn" class="btn btn-dark" value="Deposit" type="button" data-bs-toggle="modal" data-bs-target="#depositModal">
+        </div>
+
+        <div class="modal fade" id="depositModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Deposit sbucks?</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        By pressing 'Deposit' you are confirming you have paid $<span id="depositAmount">0</span> AUD.
+                        <hr/>
+                        Deposits are manually approved within one business day of the payment completeing.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit button" class="btn btn-dark">Deposit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% if deposit_list %}
+<h1>Deposit History</h1>
+<table class="table">
+    <tr>
+        <th>Time</th>
+        <th>Amount (AUD)</th>
+        <th>Status</th>
+    </tr>
+{% for deposit in deposit_list%}
+    <tr>
+        <td>{{deposit.time}}</td>
+        <td>${{deposit.deposit_amount_aud}}</td>
+        <td>{{deposit.get_status_display}}</td>
+    </tr>
+{% endfor %}
+</table>
+
+{% else %}
+<h5>No Deposits yet!</h5>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+$('#depositModalBtn').click(function() {
+    $('#depositAmount').text(
+        $('#{{ deposit_form.deposit_amount_aud.auto_id }}').val()
+    )
+})
+
+function calc_sbucks(){
+    $('#sbucks_conversion').text(
+        $('#{{ deposit_form.deposit_amount_aud.auto_id }}').val() * 100
+    )
+}
+
+$( document ).ready(calc_sbucks);
+$('#{{ deposit_form.deposit_amount_aud.auto_id }}').bind('input', calc_sbucks);
+
+</script>
+{% endblock %}
