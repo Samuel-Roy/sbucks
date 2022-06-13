@@ -3,9 +3,6 @@ from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
 from enum import Enum
 
-# TODO
-# class ProductLocations(models.Model):
-
 class Deposit(models.Model):
     PENDING = 'PD'
     APPROVED = 'AP'
@@ -29,7 +26,7 @@ class Deposit(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user.first_name} {self.user.last_name}: \
-            {str(self.deposit_amount_aud)} ({self.status})"
+            ${str(self.deposit_amount_aud)} ({self.status})"
 
 class Location(models.Model):
     description = models.CharField(max_length=255)
@@ -44,6 +41,7 @@ class Product(models.Model):
     location = models.ForeignKey(Location, on_delete=models.RESTRICT)
     stock_level = models.IntegerField(validators=[MinValueValidator(0)], default=0)
     warehouse_level = models.IntegerField(validators=[MinValueValidator(0)], default=0)
+    is_active = models.BooleanField(default=True)
 
     def __str__(self) -> str:
         return self.name + ": " + str(self.current_price) + " SBUCKS"
