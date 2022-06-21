@@ -9,8 +9,25 @@
     <div class="col-lg-4 p-3">
         <div class="card">
             <div class="card-body">
-                <h5 class="card-title">{{ product.name }}</h5>
-                <h6 class="card-subtitle mb-2 text-muted">{{ product.sub_heading}}</h6>
+                <h5 class="card-title">
+                    {{ product.name }}
+                    {% if product.stock_level <= 0 %}
+                    <span class="text-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        No Stock!
+                    </span>
+                    {% elif product.stock_level <= 1 %}
+                    <span class="text-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Low Stock!
+                    </span>
+                    {% endif %}
+                </h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ product.sub_heading }}</h6>
+                {% if product.description %}
+                <p class="card-text">{{ product.description }}</p>
+                <hr class="col-xs-12">
+                {% endif %}
                 <p class="card-text">Pickup from: {{ product.location.description }}</p>
                 <div class="card-footer">
                     <div class="row">

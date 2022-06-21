@@ -128,6 +128,6 @@ def do_purchase(request, product_id):
     return redirect("store")
 
 def store(request):
-    product_list = Product.objects.order_by('name')
+    product_list = Product.objects.filter(is_active=True).order_by('name')
     context = {"product_list" : product_list}
     return render(request, "store.html", context)

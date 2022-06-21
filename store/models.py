@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
-from enum import Enum
 
 class Deposit(models.Model):
     PENDING = 'PD'
@@ -37,14 +36,15 @@ class Location(models.Model):
 class Product(models.Model):
     name = models.CharField(max_length=50, unique=True)
     sub_heading = models.CharField(max_length=50, blank=True)
-    current_price = models.IntegerField()
+    description = models.CharField(max_length=255, blank=True)
+    current_price = models.IntegerField(validators=[MinValueValidator(0)])
     location = models.ForeignKey(Location, on_delete=models.RESTRICT)
-    stock_level = models.IntegerField(validators=[MinValueValidator(0)], default=0)
+    stock_level = models.IntegerField(default=0)
     warehouse_level = models.IntegerField(validators=[MinValueValidator(0)], default=0)
     is_active = models.BooleanField(default=True)
 
     def __str__(self) -> str:
-        return self.name + ": " + str(self.current_price) + " SBUCKS"
+        return self.name + ": " + str(self.current_price) + " SBUCKS, Qty: " + str(self.stock_level)
 
 class Purchase(models.Model):
     time = models.DateTimeField(auto_now_add=True)

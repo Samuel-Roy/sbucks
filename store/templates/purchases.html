@@ -1,7 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
-{% if purchase_list %}
 <table class="table">
     <tr>
         <th>Time</th>
@@ -12,12 +12,12 @@
     <tr>
         <td>{{purchase.time}}</td>
         <td>{{purchase.product.name}}</td>
-        <td>{{purchase.price}}</td>
+        <td>
+            {{purchase.price}}
+            <img src="{% static 'logo.png' %}" height=22 width=auto alt="sbucks">
+        </td>
     </tr>
 {% endfor %}
 </table>
 
-{% else %}
-<h5>No Purchases yet!</h5>
-{% endif %}
 {% endblock %}
